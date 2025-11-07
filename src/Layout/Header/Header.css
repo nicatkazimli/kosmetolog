@@ -1,0 +1,123 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff; /* Ağ fon */
+  color: #000000;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    margin-left: 125px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #000;
+ text-decoration: underline;
+
+
+}
+
+.logo span {
+  transition: color 0.3s;
+  
+}
+
+.logo:hover span,
+.logo:hover .logo-icon text {
+  fill: #000; /* Hoverda logo və text rəngi */
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links button {
+   border: 1px solid black;
+   
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links button span {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 2s ease;
+}
+
+.nav-links button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000;
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+.nav-links button:hover::before {
+  width: 100%;
+}
+
+.nav-links button:hover span {
+  color: #fff;
+}
+
+/* Mobile menu */
+.menu-icon {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #000;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    flex-direction: column;
+    background: #ffffff;
+    width: 200px;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links button {
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}

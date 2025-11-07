@@ -1,0 +1,132 @@
+.products-container {
+  padding: 60px 10%;
+  background: #fdfdfd;
+  font-family: 'Segoe UI', sans-serif;
+  color: #000;
+  box-sizing: border-box;
+}
+
+/* Hər kateqoriya bölməsi */
+.product-section {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.category-title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #000000;
+}
+
+/* Məhsulların grid-i - 4 məhsul həmişə bir sıra */
+.products-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: nowrap; /* alt sıra yaranmasın */
+}
+
+/* Hər məhsul kartı */
+.product-card {
+  position: relative;
+  flex: 1 1 23%; /* 4 məhsul yan-yana */
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.product-card img:hover {
+  transform: scale(1.05);
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.product-card p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+/* Sifariş et butonu dolma effekti */
+.order-btn {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #000;
+  padding: 10px 20px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.order-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000;
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+.order-btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 2s ease;
+}
+
+.order-btn:hover::before {
+  width: 100%;
+}
+
+.order-btn:hover span {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Card hover effekti */
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .products-grid {
+    flex-wrap: wrap; /* Kiçik ekranlarda alt sıra açılsın */
+    justify-content: space-around;
+  }
+  .product-card {
+    flex: 1 1 calc(45% - 20px); /* 2 məhsul yan-yana */
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-card {
+    flex: 1 1 100%; /* 1 məhsul sətir üzrə */
+  }
+  .product-card img {
+    height: auto;
+  }
+}

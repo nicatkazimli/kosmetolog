@@ -1,0 +1,119 @@
+.services-container {
+  padding: 60px 10%;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fdfdfd;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.services-container h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+  color: #000000;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 50px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Dolma effekti hover */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000;
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+.service-card:hover::before {
+  width: 100%;
+}
+
+.service-card .service-text,
+.service-card .service-img img {
+  position: relative;
+  z-index: 1;
+  transition: color 2s ease;
+}
+
+.service-card:hover .service-text h3,
+.service-card:hover .service-text p {
+  color: #fff;
+}
+
+.service-card .service-img img {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-img img {
+  transform: scale(1.05);
+}
+
+/* Text styling */
+.service-text h3 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.service-text p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .service-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .service-card.reverse {
+    flex-direction: column;
+  }
+
+  .service-card .service-img img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-container h2 {
+    font-size: 2rem;
+  }
+
+  .service-text h3 {
+    font-size: 1.5rem;
+  }
+
+  .service-text p {
+    font-size: 1rem;
+  }
+}

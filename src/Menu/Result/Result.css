@@ -1,0 +1,96 @@
+.results-container {
+  padding: 60px 10%;
+  background: #fdfdfd;
+  font-family: 'Segoe UI', sans-serif;
+  color: #000;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.results-container h2 {
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+  color: #000000;
+}
+
+.result-section {
+  margin-bottom: 60px;
+}
+
+.category-title {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #000000;
+}
+
+/* Grid */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 yan-yana */
+  gap: 25px;
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Kart */
+.result-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.result-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Şəkil */
+.result-img {
+    width: 140px;
+  width: 100%;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.result-img img {
+    width: 140px;
+    border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.result-card:hover .result-img img {
+  transform: scale(1.05);
+}
+
+/* Başlıq */
+.result-card h4 {
+  font-size: 1rem;
+  margin-top: 10px;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-img {
+    height: 220px;
+  }
+}

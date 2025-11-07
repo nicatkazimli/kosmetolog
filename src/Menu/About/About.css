@@ -1,0 +1,218 @@
+.about-container {
+  font-family: 'Segoe UI', sans-serif;
+  padding: 60px 10%;
+  background: #fdfdfd;
+  color: #000;
+  box-sizing: border-box;
+}
+
+/* Story bölməsi */
+.about-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.hero-left img {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.5s ease;
+}
+
+.hero-left img:hover {
+  transform: scale(1.05);
+}
+
+.hero-right h2 {
+  font-size: 2.8rem;
+  color: #000000;
+  margin-bottom: 15px;
+}
+
+.hero-right p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* İş prinsipləri */
+.principles {
+  margin-bottom: 50px;
+}
+
+.principles h3 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #000000;
+}
+
+.principles-cards {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Card hover dolma effekti */
+.card {
+    border: 1px solid black;
+  flex: 1;
+  min-width: 220px;
+  background: #fff; /* normal fon ağ */
+  color: #000;      /* normal mətn qara */
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000; /* hover fon qara */
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+.card span,
+.card .icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: color 2s ease; /* mətn və emoji rəngi */
+}
+
+/* Hover effekti */
+.card:hover::before {
+  width: 100%;
+}
+
+.card:hover span,
+.card:hover .icon {
+  color: #fff; /* hoverda mətn və emoji ağ olur */
+  transform: translateY(-3px);
+}
+
+/* Statistikalar */
+/* Statistikalar */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat {
+  position: relative;
+  flex: 1;
+  min-width: 150px;
+  padding: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid black;
+  background: #fff; /* normal fon */
+  color: #000;      /* normal mətn */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000; /* hover fon */
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+.stat span {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: color 2s ease;
+}
+
+.stat h4 {
+  font-size: 2.2rem;
+  color: black; /* accent rəng normalda */
+}
+
+.stat p {
+  font-size: 1rem;
+}
+
+/* Hover effekti */
+.stat:hover::before {
+  width: 100%;
+}
+
+.stat:hover span,
+.stat:hover h4,
+.stat:hover p {
+  color: #fff; /* hoverda ağ olur */
+  transform: translateY(-3px);
+}
+
+
+@media (max-width: 1024px) {
+  .about-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .hero-left img {
+    width: 300px;
+    height: 300px;
+  }
+
+  .principles-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-left img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero-right h2 {
+    font-size: 2rem;
+  }
+
+  .hero-right p {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

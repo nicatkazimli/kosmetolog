@@ -1,0 +1,148 @@
+/* Ümumi konteyner */
+.intro-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 100vh;
+  padding: 50px 10%;
+  background: #fff; /* Ağ fon */
+  font-family: 'Segoe UI', sans-serif;
+  color: #000; /* Mətn qara */
+  box-sizing: border-box;
+}
+
+/* Soldakı hissə - mətn və butonlar */
+.intro-left {
+  flex: 1;
+  max-width: 50%;
+}
+
+.intro-left h1 {
+  font-size: 3rem;
+  color: #000000; /* Accent rəng */
+  margin-bottom: 20px;
+}
+
+.intro-left p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* Butonlar */
+.intro-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* Button container */
+/* Button container */
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid black;
+  padding: 12px 25px;
+  background: white; /* Normal fon */
+  color: #000;       /* Normal mətn */
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+/* Tədricən dolan fon üçün pseudo-element */
+.cta-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: #000; /* Hover fonu */
+  z-index: 0;
+  transition: width 2s ease;
+}
+
+/* Text span */
+.cta-btn span {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  transition: color 2s ease; /* Mətn tədricən dəyişir */
+}
+
+/* Hover effekti */
+.cta-btn:hover::before {
+  width: 100%;
+}
+
+.cta-btn:hover span {
+  color: #fff; /* Hoverda mətn ağ olur */
+  transform: translateY(-3px);
+}
+
+
+
+/* Sağdakı hissə - şəkil */
+.intro-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  max-width: 50%;
+}
+
+.intro-right img {
+  border-radius: 12px;
+  width: 450px;
+  height: 350px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.intro-right img:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .intro-container {
+    flex-direction: column;
+    padding: 30px 5%;
+  }
+
+  .intro-left, .intro-right {
+    max-width: 100%;
+  }
+
+  .intro-left {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .intro-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-left h1 {
+    font-size: 2rem;
+  }
+
+  .intro-left p {
+    font-size: 1rem;
+  }
+
+  .cta-btn {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+
+  .intro-right img {
+    width: 100%;
+    height: auto;
+  }
+}
